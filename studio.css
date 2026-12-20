@@ -1,0 +1,150 @@
+@import "shared.css";
+body{background:#080d14;color:#f9eedf}
+header{background:#05090ef5;border-color:#c1965350}
+header .wrap{width:min(91%,var(--page-width));height:60px}
+.ocean header{position:absolute;width:100%;background:linear-gradient(#010612a8,transparent);border:0;backdrop-filter:none}
+.brand{color:#ffe2ac;font:700 clamp(24px,2.3vw,39px) var(--kr);gap:.5vw}.brand img{width:clamp(68px,7vw,118px)}
+nav{color:#fff8ed;gap:clamp(22px,2.8vw,36px);font:500 16px 'Malgun Gothic',sans-serif;text-shadow:0 1px 6px #000}
+nav a:hover,a:hover,.product>a,footer a,.row>span,small{color:#f2c27e}
+
+/* 배경과 물결을 같은 좌표계로 그려 창 너비가 달라져도 별빛과 물보라가 제자리에 남는다. */
+.hero{
+  --scene-h:clamp(350px,min(41vw,59svh),490px);
+  --sea-w:min(100%,max(975px,calc(var(--scene-h) * 2.38)));
+  height:var(--scene-h);min-height:0;background:#030b15;border:0;
+}
+.hero canvas{
+  inset:20% auto auto 50%;transform:translate(-50%,-20%);
+  width:var(--sea-w);min-width:781px;height:auto;aspect-ratio:1860/846;
+  background:url(art/ocean.png) center/100% 100% no-repeat;
+}
+@media(min-width:976px){
+ .hero:before{
+   content:"";position:absolute;inset:-16px;z-index:-3;
+   background:url(art/ocean.png) center 30%/cover;opacity:.12;filter:blur(28px)
+ }
+ .hero canvas{
+   --soft-edge:clamp(0px,calc(50vw - var(--sea-w) / 2),130px);
+   mask-image:linear-gradient(90deg,transparent,#000 var(--soft-edge),#000 calc(100% - var(--soft-edge)),transparent)
+ }
+}
+.hero:after{background:linear-gradient(90deg,#01050c40,transparent 60%)}
+.hero .wrap{height:100%;width:min(90%,1060px);padding-top:22px}
+.kicker{font:500 14px var(--kr);letter-spacing:.24em}.kicker:before,.catalog .head{display:none}
+.hero h1{font:normal clamp(52px,6.2vw,80px)/.97 'Times New Roman',serif;letter-spacing:-.046em;margin:12px 0 9px -.045em}
+.hero p{font:500 clamp(17px,1.85vw,21px)/1.6 var(--kr);letter-spacing:.05em;color:#fff4df}
+.button{background:#060c168f;border:1px solid #e7b96b;color:#ffeacd;border-radius:0;box-shadow:inset 0 0 18px #ffbf5230;transition:.3s}
+.button:hover{background:#e4b873;color:#100d06}
+.catalog{width:min(100%,var(--page-width));padding:0 0 clamp(26px,3vw,42px)}
+.cards{gap:1px;background:#9a7543;border-block:1px solid #ac8147;grid-template-columns:1fr 1fr}
+.card{display:flex;align-items:center;border-radius:0;padding:17px clamp(26px,3.5vw,50px);min-height:clamp(182px,21vw,230px);border:0;background:#030507;color:#fff2db}
+.card:hover{transform:none;color:#ffde97}
+.card div{min-height:0;width:45%;font-family:var(--kr);pointer-events:none}
+.card small{font:normal 15px Georgia;letter-spacing:.05em;color:#ffd990;display:flex;align-items:center;gap:10px}
+.card small:after{content:'';width:26px;height:1px;background:#cb9554}
+.card h3{font-size:clamp(24px,2.8vw,32px);line-height:1.3;margin:11px 0 6px}
+.card p{font-size:clamp(14px,1.42vw,16px);margin:0 0 7px;color:#f3e6d6}
+.card strong{color:#ffc66c;font:normal 28px Georgia;transition:.3s}.card:hover strong{transform:translateX(8px)}
+.card .visual img{display:block;width:55%;height:100%;object-fit:contain;position:static;transform:none;box-shadow:none;margin-left:auto}
+.card:is(.pado,.pado-cube) .visual img{display:none}
+.card:is(.pado,.pado-cube) .visual{background-size:min(100%,490px) 200%;mask-image:linear-gradient(90deg,transparent max(0px,100% - 490px),#000 max(16%,100% - 402px))}
+.panel h2,.product h1{font-family:var(--kr);color:#f9d9a0}summary::marker{color:#ddb471}
+.panel h2{font-size:clamp(22px,2.3vw,27px);margin-bottom:12px}
+.panel{margin-bottom:36px}
+.row,details{padding:16px 4px;font-size:16px}
+.row p,details p,.features p{font-size:15px;margin-top:5px}
+#download .row{display:block}
+.release-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.release-heading small{letter-spacing:.08em;white-space:nowrap}
+.row .button{padding:6px 16px;min-height:36px;font-size:14px;line-height:1.4;white-space:nowrap}
+.cards:has(>:last-child:nth-child(odd))>:last-child{grid-column:1/-1}
+.ocean header .wrap{justify-content:flex-end}
+.upcoming{display:inline-block;font:600 13px/1.45 "Malgun Gothic",sans-serif;color:#f5ce91;letter-spacing:.02em;border:1px solid #c19c5a96;background:#281c10aa;padding:4px 11px;white-space:nowrap;vertical-align:middle}
+.card .upcoming{font-size:12px;padding:.16em .68em}
+.card small:has(.upcoming){gap:0}.card small:has(.upcoming):after{display:none}.card .upcoming{margin-left:1em}
+.card.pado div{width:58%}.card.pado p{text-shadow:0 1px 5px #000}
+.product .upcoming{margin-left:12px}
+.release-note{padding-left:14px;margin-bottom:16px;color:#c9d2de;font-size:15px;border-left:2px solid #ab8248}
+@media(max-width:780px){
+ .ocean header{background:#02070eaa}
+ .ocean header .wrap{height:54px}
+ nav.open{gap:19px}
+ .hero{height:clamp(358px,90vw,440px);background:#06101c}
+ .hero canvas{width:100%;min-width:0;height:max(100%,68vw);inset:auto 0 0;transform:none;background-size:auto 67%;background-position:73% bottom}
+ .hero:after{background:linear-gradient(#020812 0%,#05101d 33%,transparent 54%)}
+ .hero .wrap{justify-content:start;padding-top:clamp(62px,11vw,80px);width:89%}
+ .hero h1{font-size:clamp(38px,11vw,57px);margin:10px 0}
+ .hero p{font-size:clamp(15px,3.9vw,18px)}
+ .cards{grid-template-columns:1fr}
+ .card{min-height:clamp(144px,42vw,206px);padding:14px 6vw}
+ .card:is(.pado,.pado-cube) .visual{background-size:min(100%,435px) 200%;mask-image:linear-gradient(90deg,transparent max(0px,100% - 435px),#000 max(20%,100% - 336px))}
+ .card h3{font-size:clamp(22px,6.2vw,28px);margin:6px 0 3px}
+ .card p{font-size:clamp(13px,3.5vw,15px);margin-bottom:3px}
+ .card strong{font-size:22px}
+ .card small{font-size:13px}
+ .card small:after{width:20px}
+ .release-heading{column-gap:9px}
+ .row .button{min-height:40px;padding:7px 12px}
+ .brand img{width:54px}.brand{font-size:20px}
+}
+@media(max-width:600px){.release-note{font-size:14px}.card.pado p{font-size:clamp(12px,3.25vw,14px)}.product .upcoming{font-size:12px}}
+
+/* 파도 상세 페이지 상단 */
+.pado-header{border-bottom-color:#956c38}
+.pado-header .wrap{width:96%;max-width:calc(var(--page-width) + 48px);height:60px;justify-content:flex-start;padding-inline:12px;gap:12px}
+.pado-header .pado-symbol,.pado-header [data-starhome]{display:flex;align-items:center;min-height:44px}
+.pado-symbol img{width:42px}
+.pado-header [data-starhome]{color:#ffdb99;font-size:14px;letter-spacing:0;white-space:nowrap}
+.pado-header [data-starhome]:hover{color:#fff1d3}
+.pado-header .pado-name{margin-left:16px;color:#ffe1aa;font:bold 21px/1 Georgia,serif;letter-spacing:.13em}
+.pado-header nav{margin-left:auto}
+.pado-header+.product{padding-top:14px}
+.pado-header+.product .guide-layout{--pin:77px}
+@media(max-width:780px){
+ .pado-header .wrap{height:56px;gap:8px;padding-inline:4px}
+ .pado-header .pado-symbol{display:none}
+ .pado-header #menu{width:40px;height:44px;font-size:21px}
+ .pado-header .pado-name{font-size:16px;margin-left:10px}
+ .pado-header+.product .guide-layout{--pin:73px}
+ .pado-header+.product .intro{margin-top:16px}
+}
+
+.pado-header+.product .intro{grid-template-columns:1fr minmax(0,44%);gap:6%;margin:14px 0 0}
+.pado-header+.product .intro h1{font-size:clamp(46px,5vw,64px);line-height:1.15;margin:10px 0 12px}
+.pado-header+.product .intro p{font-size:16px;line-height:1.72}
+@media(max-width:780px){
+ .pado-header+.product{padding-top:0}
+ .pado-header+.product .intro h1{font-size:42px;margin:8px 0}
+ .pado-header+.product .intro p{font-size:15px}
+}
+
+/* 파도 이용 안내 */
+.product .pado-notice{
+ scroll-margin-top:82px; padding:16px 22px 14px; border:1px solid #394554;
+ border-radius:7px;background:linear-gradient(110deg,#141f2d,#0e1621);
+ font-size:15px;line-height:1.6;letter-spacing:-.035em;
+}
+.pado-notice h2{display:inline-block;vertical-align:baseline;font-size:19px;margin:0 18px 0 0;color:#ffe1a8;line-height:1.45}
+.pado-notice .how{display:inline;margin:0;font-size:16px;color:#f4f1ed}
+.pado-notice dl{margin:9px 0 0;padding-top:9px;border-top:1px solid #344151}
+.pado-notice dl div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:3px 0}
+.pado-notice dt{color:#f3d296;font-weight:700}
+.pado-notice dd{margin:0;color:#e1e8f1}
+.pado-notice kbd{border:1px solid #728298;border-bottom-width:2px;background:#222f40;border-radius:5px;font:600 14px/1.4 system-ui;padding:0 6px;color:#fff;white-space:nowrap}
+.pado-notice a{color:#a9d8ff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;display:inline-block;margin-left:5px}
+.pado-notice a:hover{color:white}
+@media(max-width:1230px){
+ .pado-notice h2,.pado-notice .how{display:block;margin:0}
+ .pado-notice .how{margin-top:5px}
+}
+@media(max-width:680px){
+ .product .pado-notice{padding:15px 16px;font-size:15px;line-height:1.55}
+ .pado-notice .how{font-size:15px}
+ .pado-notice dl div{grid-template-columns:4.55em minmax(0,1fr);gap:7px;padding:6px 0}
+ .pado-notice dl div+div{border-top:1px solid #33404d91}
+ .pado-notice dl{padding-top:2px}
+ .pado-notice dl div:last-child{padding-bottom:0}
+}
+@media(max-width:359px){
+ .pado-notice dl div{grid-template-columns:1fr;gap:2px}
+}

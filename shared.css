@@ -1,0 +1,16 @@
+:root{--page-width:1160px;--kr:"한컴바탕","Batang","바탕","AppleMyungjo",serif}
+.metal,.portal h1.metal{background:linear-gradient(109deg,transparent 38%,#fffce6 49%,#fff2b3ac 52%,transparent 59%) 160%/260% 100% no-repeat,linear-gradient(#a2642c 0%,#fff6ce 17%,#e5ad65 38%,#fff5ce 48%,#99501c 74%,#faca7e 90%,#95551e);background-clip:text;color:transparent;-webkit-text-stroke:.4px #ffe4a785;filter:drop-shadow(0 4px 5px #000);animation:shine 6s infinite ease-in-out}
+@keyframes shine{0%,10%{background-position:160%,center}68%,100%{background-position:-60%,center}}
+.visual{position:absolute;inset:0;z-index:-1;transform:perspective(900px) scale(1.015);transition:transform .52s ease-out,filter .4s;pointer-events:none}
+.pado .visual,.pado-cube .visual,.gate .visual{background:url(art/parts.png) right top/100% 200% no-repeat}
+.pado-cube .visual,.get .visual{background-position:right bottom}
+:is(.gate,.card):is(:hover,:focus-visible) .visual{transform:perspective(900px) scale(1.075) rotateX(var(--rx,2deg)) rotateY(var(--ry,-3deg));filter:brightness(1.16)}
+.visual:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 28% 42% at var(--x,70%) var(--y,48%),#ffe9ac50,transparent);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+:is(.gate,.card):hover .visual:after{opacity:1}
+#motion, .dome #motion{position:absolute;z-index:2;right:max(2vw,calc((100% - var(--page-width))/2 + 12px));bottom:clamp(10px,1.4vw,18px);border:1px solid #edca8a66;background:#08090e99;color:#fff0ce;border-radius:50%;height:36px;width:36px;cursor:pointer}
+.paused .metal{animation-play-state:paused}
+html:is(.leaving,.arrival):after{content:"";position:fixed;z-index:9999;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#fff7ce 0%,#edac4c 1%,#5d300b 5%,#100b08 27%,#070606 65%);animation:out .65s ease-in both}
+html.arrival:after{animation:in .85s ease-out both}
+@keyframes out{from{opacity:0;transform:scale(2.8)}to{opacity:1;transform:scale(1)}}
+@keyframes in{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(4)}}
+@media(prefers-reduced-motion:reduce){.metal,.portal h1.metal,.arrival:after{animation:none!important}.visual{transition:none}html.arrival:after{display:none}}

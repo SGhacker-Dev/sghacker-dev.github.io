@@ -1,0 +1,159 @@
+body:has(#zoom[open]){overflow:hidden}
+.handbook{margin:36px auto 0;width:min(92%,var(--page-width));line-height:1.8;word-break:keep-all;letter-spacing:-.025em;font:16px/1.72 "Malgun Gothic",sans-serif;--edge:#b490534f;--honey:#f4cb8d;color:#e4dfd7}
+.product .handbook{width:100%}
+.handbook .shot[hidden]{display:none}
+.portal .handbook h2,.handbook h2,.handbook h3{font-family:var(--kr);color:#ffe4b8;font-weight:700;border:0;margin:0 0 12px;padding:0;letter-spacing:-.04em;line-height:1.45}
+.handbook h2,.portal .handbook h2{font-size:28px}
+.handbook p{color:#cdc8bd;margin:0}
+.jump,.switches{display:flex;flex-wrap:wrap;gap:8px}
+.jump{margin:22px 0 32px}
+.jump a,.switches button{font:600 14px/1.45 "Malgun Gothic",sans-serif;border:1px solid var(--edge);padding:9px 14px;color:#ead9be;background:#ffffff03;cursor:pointer}
+.switches button[aria-pressed=true],.switches button:hover,.jump a:hover{background:#ba883632;border-color:#cf994c;color:#ffe0ac}
+.handbook .topic{scroll-margin-top:85px;border-top:1px solid var(--edge);display:grid;grid-template-columns: .9fr 1.1fr;gap:5%;padding:36px 0;align-items:center}
+.chapter-no{font-size:14px;font-weight:bold;color:var(--honey);margin:0 0 12px;letter-spacing:.08em}
+.handbook h3{font-size:clamp(21px,2vw,25px)}
+.handbook ol{margin:22px 0 0;padding:0;list-style:none;counter-reset:steps}
+.handbook ol li{margin:15px 0 0;padding-left:30px;position:relative;color:#dddce0}
+.handbook li:before{counter-increment:steps;content:counter(steps,decimal-leading-zero);position:absolute;left:0;top:3px;font:15px/1.5 Georgia;color:#d1a669}
+.album,.instructions{min-width:0}
+.handbook a.deep{color:var(--honey);font-weight:bold;display:inline-block;margin:18px 20px 0 0;font-size:15px}
+.deep:hover{text-decoration:underline}
+.switches:not(:empty){margin-bottom:12px}
+.enlarge{position:relative;display:block;width:100%;padding:0;cursor:zoom-in;border:1px solid #84643d88;box-shadow:0 12px 35px #0005}
+.enlarge img{display:block;width:100%;max-height:510px;object-fit:contain;background:#070707}
+.enlarge span{display:block;background:#141414;color:#ffdfa9;padding:6px 12px;font:13px/1.4 "Malgun Gothic",sans-serif;text-align:right}
+.handbook .shot p{font-size:14px;color:#bbb8b4;margin-top:12px}
+#zoom{background:#0e0e11;border:1px solid #926132;padding:0;color:#fff1ce;max-width:96vw;max-height:96vh}
+#zoom::backdrop{background:#010308ed}
+#zoom form{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:15px;font:15px "Malgun Gothic",sans-serif}
+#zoom button{color:#ffe1a2;padding:6px;cursor:pointer}
+#zoom div{overflow:auto;max-height:calc(94dvh - 60px);max-width:95vw}
+#zoom img{display:block;max-width:95vw;max-height:calc(94dvh - 60px);cursor:zoom-in}
+#zoom img.full{max-width:none;max-height:none;cursor:zoom-out}
+.product .intro{margin-bottom:16px}.product .intro img{border:1px solid #99744d7d}
+.product aside{margin-top:18px}
+@media(max-width:940px){.handbook .topic{grid-template-columns:100%;gap:26px;padding:26px 0}.handbook{max-width:710px}.jump a,.switches button{padding:8px 10px}.portal .handbook h2,.handbook h2{font-size:24px}}
+@media(max-width:600px){.handbook{font-size:15px;margin-top:28px}.handbook ol li{padding-left:26px}.handbook h3{font-size:21px}.jump,.switches{gap:6px}.switches button,.jump a{font-size:13px}.product .intro img{margin-top:18px}}
+
+
+/* 기능별 사용법 */
+.portal:has(.guide-layout){overflow:clip}
+.guide-layout{--pin:calc(clamp(66px,5.5vw,92px) + 16px);display:grid;grid-template-columns:148px minmax(0,1fr);gap:clamp(20px,3vw,46px);align-items:start;margin-top:24px}
+.portal .guide-layout{--pin:calc(3rem + 16px)}
+.guide-rail{position:sticky;top:var(--pin);z-index:2}
+.guide-rail .jump{display:grid;gap:0;margin:0;max-height:calc(100dvh - var(--pin) - 16px);overflow:auto;border-left:1px solid var(--edge);scrollbar-width:thin}
+.guide-rail .jump a,.topic-toggle{padding:13px 12px;border:0;border-left:2px solid transparent;background:transparent;color:#d3c8b7;text-align:left;letter-spacing:-.035em}
+.guide-rail .jump a:hover,.guide-rail .jump a[aria-current]{color:#ffda96;border-left-color:#ecb961;background:linear-gradient(90deg,#b8863938,transparent)}
+.guide-rail .jump a:not([href^="#"]){font-size:13px;border-top:1px solid var(--edge)}
+.topic-toggle{display:none}
+.guide-body .topic{scroll-margin-top:var(--pin)}
+html:has(.guide-layout){scroll-padding-top:0}
+@media(min-width:941px) and (max-width:1150px){.guide-layout{grid-template-columns:130px minmax(0,1fr);gap:20px}.guide-body .topic{gap:3%;grid-template-columns:1fr 1.1fr}}
+@media(max-width:740px){
+ .guide-layout{display:block}
+ .guide-rail{margin-bottom:10px}
+ .guide-rail.ready .topic-toggle{display:block;background:#151414;color:#ffda96;border:1px solid #987445;padding:10px 14px;font:bold 14px/20px "Malgun Gothic",sans-serif;cursor:pointer}
+ .topic-toggle:after{content:" ▾"}.topic-toggle[aria-expanded=true]:after{content:" ▴"}
+ .ready .topic-toggle[aria-expanded=false]+.jump{display:none}
+ .ready .jump{position:absolute;top:100%;left:0;background:#100f10;width:188px;border:1px solid #735431;max-height:calc(100dvh - var(--pin) - 58px);box-shadow:0 10px 20px #0008}
+ .guide-body .topic{scroll-margin-top:calc(var(--pin) + 50px)}
+}
+.guide-body .text-guide{align-items:start}
+.text-guide ol,.text-guide li:first-child{margin-top:0}
+.portal .guide-rail .jump a{padding-block:9px}
+@media(min-width:741px){
+ .guide-body>.topic:last-child{min-height:calc(100dvh - var(--pin));align-items:start}
+}
+/* 파도큐브 사용법 */
+.portal .cube-highlights{color:#e7e1d8;line-height:2}
+.portal .cube-highlights a{color:#ffd595;white-space:nowrap;border-bottom:1px solid #a177406e}
+.portal .cube-highlights a:hover{color:#fff3da;border-bottom-color:currentColor}
+.handbook .demo-note{font-size:14px;margin-top:8px;color:#c9bdad}
+.portal .guide-layout{grid-template-columns:clamp(204px,17vw,225px) minmax(0,1fr);gap:clamp(22px,3vw,44px)}
+.portal .guide-rail .jump{border-left:0;scrollbar-gutter:auto}
+.portal .guide-rail .jump>a{
+ display:flex;align-items:baseline;gap:12px;font-size:15px;line-height:1.55;
+ padding:13px 8px 13px 13px;letter-spacing:-.045em;color:#e4d9c9;
+}
+.portal .guide-rail .jump>a::before{
+ content:attr(data-no);min-width:1.5em;font:600 13px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;
+ letter-spacing:.035em;color:#c69e65;
+}
+.portal .guide-rail .jump>a:is(:hover,[aria-current]){
+ background:linear-gradient(90deg,#bf85383d,#9266280a);color:#ffda99;
+}
+.portal .guide-rail .jump>a[aria-current]::before{color:#ffda99}
+.portal .jump>a[href="#faq"]{margin-top:7px;color:#ddc8a4}
+.portal .jump>a[href="#faq"]::before{content:"?";text-align:center}
+.subtopics{display:none;padding:3px 0 5px;border-left:2px solid #b88a47;background:#d1984309}
+.jump>a[aria-current]+.subtopics{display:grid}
+.portal .guide-rail .subtopics a{
+ padding:6px 8px 6px 45px;font-size:14px;font-weight:400;
+ border:0;color:#bbb2a6;position:relative;background:transparent;
+}
+.portal .guide-rail .subtopics a:is(:hover,[aria-current]){color:#ffe0a6;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c99b57}
+.subtopics a[aria-current]::before{
+ content:"";position:absolute;left:26px;top:calc(50% - 2px);width:5px;height:5px;
+ background:#edbe72;transform:rotate(45deg)
+}
+.portal .handbook :is(a,button):focus-visible{outline:2px solid #ffd595;outline-offset:-2px}
+.portal .guide-body .guide-group{scroll-margin-top:var(--pin)}
+.guide-group .group-title{font:700 17px/1.5 "Malgun Gothic",sans-serif;display:flex;gap:14px;color:#efc584;align-items:center;letter-spacing:-.035em;margin:0;padding:10px 0}
+.guide-group .group-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#b68a56a6,#b68a5624);margin-left:5px}
+.group-title span{font:600 18px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#f1bf75}
+.portal .guide-group .topic{scroll-margin-top:var(--pin)}
+.guide-group .topic{padding:28px 0 32px;align-items:start;gap:4%;grid-template-columns:.96fr 1.04fr;border-color:#b4905336}
+.guide-group .topic:first-of-type{padding-top:17px;border:0}
+.portal .guide-group h4{margin:0;color:#ffe3ba;font:700 clamp(21px,1.9vw,25px)/1.45 var(--kr,serif);text-wrap:balance;letter-spacing:-.05em}
+.guide-group .instructions ol{padding:0;margin:18px 0 0}
+.guide-group .instructions li{margin:0;padding-left:29px;line-height:1.78;overflow-wrap:anywhere;color:#e3deda}
+.guide-group .instructions li+li{margin-top:12px}
+.guide-group .instructions li::before{font:600 13px/1.7 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.guide-group .instructions li b{color:#ffe0a8;font-weight:700}
+.guide-group .instructions code{color:#ffdf9e;font-size:.93em;background:#bb904219;white-space:normal;overflow-wrap:anywhere}
+.guide-group .shot img{height:auto}
+.guide-group .switches button{padding:8px 11px}
+@media(max-width:1100px){
+ .portal .guide-layout{grid-template-columns:190px minmax(0,1fr);gap:20px}
+ .portal .guide-rail .jump>a{padding-inline:10px 2px;gap:9px;font-size:14px}
+ .guide-group .instructions li{font-size:15px}
+}
+@media(max-width:940px){
+ .portal .handbook{max-width:none}
+ .guide-group .topic{grid-template-columns:100%;gap:22px}
+}
+@media(max-width:740px){
+ .portal .guide-body .guide-group,.portal .guide-group .topic,.portal .questions,.portal .questions>div{scroll-margin-top:calc(var(--pin) + 50px)}
+ .portal .guide-rail .jump{width:min(285px,100%);overscroll-behavior:contain}
+ .portal .guide-rail .jump>a{padding:10px 14px;font-size:15px}
+ .portal .guide-rail .subtopics a{padding-block:9px}
+ .portal .guide-rail.ready .topic-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;letter-spacing:-.05em}
+ .guide-group .topic{padding-block:24px 32px}
+ .guide-group .group-title{font-size:16px}
+ .guide-group .switches button{padding:8px 10px}
+}
+.enlarge .frame,#zoom .frame{display:block;position:relative;line-height:0}
+#zoom .frame{width:max-content}
+.enlarge .frame:has(.pin) img{max-height:none;height:auto;width:100%}
+.frame .pin{position:absolute;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;background:#ffda80;color:#241507;border:1px solid #fff1bf;box-shadow:0 0 0 2px #3e240a,0 2px 7px #000;display:grid;place-items:center;font:bold 12px/1 Arial;width:19px;height:19px;letter-spacing:0}
+#zoom .pin{width:clamp(17px,2vw,28px);height:clamp(17px,2vw,28px);font-size:clamp(12px,1.3vw,17px)}
+#zoom .full~.pin{width:34px;height:34px;font-size:22px}
+@media(max-width:600px){.frame .pin{width:15px;height:15px;font-size:11px}}
+.frame .pin{transform:translate(-50%,-145%)}
+.frame .pin:after{content:"";position:absolute;left:50%;top:100%;height:90%;width:2px;transform:translateX(-50%);background:#ffdb76;box-shadow:0 0 2px 1px #231000}
+#zoom .full~.pin{transform:translate(-50%,-160%)}
+#zoom .full~.pin:after{height:108%}
+
+.pado-art{display:flex;align-items:end;aspect-ratio:2/1;background:linear-gradient(90deg,#040609a8,transparent 70%),url(art/parts.png) right top/100% 200%;border:1px solid #a5814a82;padding:5%;margin-top:0}
+.pado-art span{color:#ffdfa3;border-bottom:1px solid #ae8b50;padding:8px 0;font:700 17px var(--kr)}
+.handbook{scroll-margin-top:110px}.questions,.questions>div{scroll-margin-top:var(--pin)}
+.questions{border-top:1px solid var(--edge);padding-top:42px;min-height:calc(100dvh - var(--pin))}
+.questions>div{padding:24px 0;border-bottom:1px solid var(--edge)}
+.handbook .questions h3{font-size:20px}
+.handbook .questions .deep{margin-top:9px}
+.guide-rail .jump a[href="#faq"]{border-top:1px solid var(--edge)}
+@media(max-width:740px){.questions,.questions>div{scroll-margin-top:calc(var(--pin) + 50px)}}
+@media(prefers-reduced-motion:no-preference){html:has(.guide-layout){scroll-behavior:smooth}}
+
+
+@media(max-width:780px){.pado-art{width:min(100%,430px);margin:14px auto 0}.pado-art span{font-size:15px}}

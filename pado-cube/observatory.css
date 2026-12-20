@@ -1,0 +1,56 @@
+@import "../shared.css";
+[data-md-color-scheme=slate]{--md-default-bg-color:#100e0d;--md-primary-fg-color:#100c09;--md-typeset-a-color:#e3ba7b;--md-code-bg-color:#231c15}
+body,body:has(.portal){background:radial-gradient(ellipse at top,#251a10,#0c0a09 74%);background-attachment:fixed}
+.md-header{background:#090706f7;border-color:#ac773b}.md-header__inner{max-width:min(96%,calc(var(--page-width) + 48px));height:3rem}
+.md-header__topic:first-child{margin-left:8px}.md-main__inner:has(.portal){max-width:none;margin:0}
+.md-content__inner:has(.portal){margin:0;padding:0}.md-content__inner:has(.portal):before{display:none}
+.portal{padding:0 0 3rem;overflow:hidden}
+.dome{
+ --dome-h:clamp(304px,min(39vw,54svh),420px);
+ position:relative;text-align:center;height:var(--dome-h);isolation:isolate;background:#0b0806
+}
+/* 금빛 천구와 캔버스의 중심을 같은 세로 비율에 둔다. */
+.dome:before{
+ content:"";position:absolute;inset:0;margin-inline:auto;z-index:-2;
+ width:min(100%,calc(var(--dome-h)*2.565));
+ background:url(../art/gold.png) center/100% 100% no-repeat;
+ --fade:clamp(0px,calc(50vw - var(--dome-h)*1.2825),108px);
+ mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)
+}
+.dome canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.mark{position:absolute;top:61%;width:100%;color:#f6d6a8;font:600 calc(var(--dome-h)*.054) var(--kr);letter-spacing:.25em}
+.mark div:before,.mark div:after{display:inline-block;content:'';width:min(8vw,90px);margin:0 min(2vw,22px);border-top:1px solid #d89843;vertical-align:middle}
+.portal .mark h1.metal{font:normal calc(var(--dome-h)*.185)/1 'Times New Roman',serif;letter-spacing:.035em;margin:0 0 5px}
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(96%,var(--page-width));margin:-12px auto 0;position:relative}
+.gates:before{content:'◆';position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:clamp(24px,3vw,34px);color:#2662ae;text-shadow:0 0 12px #ffb648;-webkit-text-stroke:1px #fac568;z-index:3}
+.gate{--shape:polygon(7% 0,93% 0,100% 17%,100% 83%,93% 100%,7% 100%,0 83%,0 17%);clip-path:var(--shape);display:flex;position:relative;isolation:isolate;align-items:center;background:linear-gradient(120deg,#704014,#ffe199,#85450e,#ffd583);min-height:clamp(182px,22.5vw,230px)}
+.gate .visual,.gate:before{inset:3px;clip-path:var(--shape);transform:none}
+.gate:before{content:"";position:absolute;background:black;z-index:-1}
+.gate:after{content:"";position:absolute;inset:7px;clip-path:var(--shape);border:1px solid #c58d4c8c;pointer-events:none}
+.gate .visual{background-size:min(89%,460px) 200%;mask-image:linear-gradient(90deg,transparent 19%,#000 46%)}.begin .visual{scale:-1 1}
+.gate div{margin-left:7%;color:#ffe1a7;text-align:center;font-family:var(--kr);text-shadow:0 2px 8px #000}
+.begin div{margin-left:auto;margin-right:6%}
+.gate b,.gate small,.gate strong{display:block}.gate b{font-size:clamp(22px,2.8vw,32px)}.gate small{font-size:clamp(12px,1.25vw,15px);color:#ffefda}.gate strong{font-size:clamp(13px,1.3vw,15px);font-weight:400;margin-top:14px;padding:6px;border-block:1px solid #bb834484}
+.manual{width:min(92%,1250px);margin:3rem auto 0}.portal .links a{background:linear-gradient(135deg,#231b13,#110e0d);border-color:#674526;color:#eac07e}.links small{color:#d2c4b2}.portal .links a:hover{background:#322314}.md-footer{background:#0c0908}
+@media(max-width:780px){
+ .md-header__inner{height:2.8rem}.md-header__topic:first-child{font-size:14px;letter-spacing:0}
+ .dome{--dome-h:clamp(235px,69vw,340px)}
+ .dome:before{width:100%;background-size:auto 100%;mask-image:none}
+ .portal .mark h1.metal{font-size:clamp(34px,10vw,52px)}
+ .mark{font-size:clamp(15px,3.7vw,18px)}
+ .gates{grid-template-columns:1fr;width:min(94%,495px);margin:0 auto;gap:10px}
+ .gate{min-height:clamp(144px,42vw,210px)}
+ .gate b{font-size:clamp(19px,5.5vw,26px)}
+ .gate div{max-width:40%;line-height:1.65;text-wrap:balance}
+ .gate small,.gate strong{font-size:clamp(11px,2.9vw,14px)}
+ .gate strong{margin-top:9px;padding:4px 0}
+ .gates:before{display:none}.dome #motion{width:30px;height:30px}.heading h2{font-size:19px}
+}
+.dome canvas{mask-image:linear-gradient(black 51%,transparent 67%)}
+
+.dome #motion{display:grid;place-items:center;padding:0}
+.dome #motion .play-mark,.paused .dome #motion .pause-mark{display:none}
+.paused .dome #motion .play-mark{display:block}
+
+.md-content__inner:not(:has(.portal)){font-size:16px;line-height:1.75}
+@media(max-width:600px){.md-content__inner:not(:has(.portal)){font-size:15px}}
