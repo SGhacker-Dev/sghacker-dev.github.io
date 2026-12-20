@@ -1,7 +1,7 @@
 (()=>{
 const sky=document.querySelector('.hero canvas,.dome canvas'),ctx=sky.getContext('2d'),
- sea=!!sky.closest('.hero'),motion=document.getElementById('motion'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
-let playing=!reduce.matches, visible=true, raf, clock=0,last=0,w,h;
+ sea=!!sky.closest('.hero'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+let visible=true, raf, clock=0,last=0,w,h;
 const tau=Math.PI*2,{sin,cos}=Math;
 function light(x,y,r,color){
  const g=ctx.createRadialGradient(x,y,0,x,y,r);
@@ -87,14 +87,12 @@ function instrument(t){
 function paint(){if(!w||!h)return;ctx.clearRect(0,0,w,h);(sea?ocean:instrument)(clock/1000)}
 function tick(now){if(now-last>32){clock+=Math.min(80,now-last);last=now;paint()}raf=requestAnimationFrame(tick)}
 function sync(){
- cancelAnimationFrame(raf);if(visible&&playing&&!document.hidden)raf=requestAnimationFrame(tick);
- document.body.classList.toggle('paused',!playing);
- if(sea)motion.textContent=playing?'Ⅱ':'▶';
- motion.setAttribute('aria-label',playing?'배경 움직임 멈추기':'배경 움직임 재생')
+ cancelAnimationFrame(raf);
+ if(visible&&!document.hidden)raf=requestAnimationFrame(tick)
 }
 new ResizeObserver(()=>{w=sky.clientWidth;h=sky.clientHeight;const d=Math.min(1.5,devicePixelRatio);sky.width=w*d;sky.height=h*d;ctx.setTransform(d,0,0,d,0,0);paint()}).observe(sky);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(sky);
-motion.onclick=()=>{playing=!playing;sync()};document.addEventListener('visibilitychange',sync);sync();
+document.addEventListener('visibilitychange',sync);sync();
 for(const item of document.querySelectorAll('.card,.gate')){
  item.onpointermove=e=>{
   const b=item.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
@@ -103,11 +101,11 @@ for(const item of document.querySelectorAll('.card,.gate')){
 }
 const root=document.documentElement;
 document.querySelector('.card.pado-cube')?.addEventListener('click',e=>{
- if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||reduce.matches||!playing)return;
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||reduce.matches)return;
  e.preventDefault();if(root.classList.contains('leaving'))return;
  const dest=e.currentTarget.href;root.classList.add('leaving');setTimeout(()=>location.assign(dest+'?starlight'),640)
 });
-window.addEventListener('pageshow',()=>root.classList.remove('leaving'));
+window.addEventListener('pageshow',()=>{root.classList.remove('leaving');sync()});
 setTimeout(()=>root.classList.remove('arrival'),950);
 
 })();

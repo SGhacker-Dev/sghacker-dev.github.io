@@ -1,4 +1,4 @@
-@import "../shared.css";
+@import "../shared.css?v=2";
 [data-md-color-scheme=slate]{--md-default-bg-color:#100e0d;--md-primary-fg-color:#100c09;--md-typeset-a-color:#e3ba7b;--md-code-bg-color:#231c15}
 body,body:has(.portal){background:radial-gradient(ellipse at top,#251a10,#0c0a09 74%);background-attachment:fixed}
 .md-header{background:#090706f7;border-color:#ac773b}.md-header__inner{max-width:min(96%,calc(var(--page-width) + 48px));height:3rem}
@@ -44,13 +44,19 @@ body,body:has(.portal){background:radial-gradient(ellipse at top,#251a10,#0c0a09
  .gate div{max-width:40%;line-height:1.65;text-wrap:balance}
  .gate small,.gate strong{font-size:clamp(11px,2.9vw,14px)}
  .gate strong{margin-top:9px;padding:4px 0}
- .gates:before{display:none}.dome #motion{width:30px;height:30px}.heading h2{font-size:19px}
+ .gates:before{display:none}.heading h2{font-size:19px}
 }
 .dome canvas{mask-image:linear-gradient(black 51%,transparent 67%)}
 
-.dome #motion{display:grid;place-items:center;padding:0}
-.dome #motion .play-mark,.paused .dome #motion .pause-mark{display:none}
-.paused .dome #motion .play-mark{display:block}
+.md-header .main-link{margin-inline:12px 6px}
+@media(max-width:520px){
+ .md-header .main-link{width:40px;padding:0;margin-inline:2px 4px}
+ .md-header .main-link span{display:none}
+}
 
+@media(max-width:360px){
+ .md-header .md-header__title{margin-inline:7px 2px;font-size:16px}
+ .md-header .md-header__topic:first-child{margin-left:0;font-size:12px}
+}
 .md-content__inner:not(:has(.portal)){font-size:16px;line-height:1.75}
 @media(max-width:600px){.md-content__inner:not(:has(.portal)){font-size:15px}}
