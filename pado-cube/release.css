@@ -1,0 +1,12 @@
+.md-typeset .release-cover{padding:clamp(20px,4vw,44px);background:linear-gradient(90deg,#080706 0%,#080706f2 40%,#08070629 89%),url(media/poster.jpg) center right/cover;border-block:1px solid #846339;margin-bottom:2.1em;isolation:isolate}
+.md-typeset .release-cover>p:first-child{font-size:14px;letter-spacing:.1em;color:#ebbd76;font-weight:700;margin:0}
+.md-typeset .release-cover h1{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;margin:.3em 0;line-height:1.4;font-weight:700;color:#ffedce}
+.release-cover h1 span{color:#eec584;font-size:.74em;letter-spacing:.01em;white-space:nowrap}
+.release-cover p,.upgrade p,.upgrade li{word-break:keep-all;overflow-wrap:anywhere;line-height:1.8}
+.md-typeset .upgrade ol{margin:1.25em 0 1.4em;list-style:none;counter-reset:step;border-block:1px solid #cda77044}
+.md-typeset .upgrade ol li{counter-increment:step;position:relative;padding:.85em 0 .85em 2.5em;margin:0}
+.md-typeset .upgrade li+li{border-top:1px solid #cda7702e}
+.md-typeset .upgrade li:before{position:absolute;left:.15em;content:counter(step,decimal-leading-zero);color:#edc17c;font-variant-numeric:tabular-nums;font-weight:bold}
+@media(max-width:760px){.md-typeset .release-cover{background-image:linear-gradient(90deg,#080706f2,#080706af),url(media/poster.jpg)}.md-typeset .release-cover .gold{font-size:14px;padding:10px}}
+
+.md-typeset #upgrade{scroll-margin-top:88px}.upgrade b{overflow-wrap:anywhere}

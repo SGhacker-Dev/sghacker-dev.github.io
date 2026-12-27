@@ -47,7 +47,7 @@
       
     
     
-      <link rel="stylesheet" href="pado.css">
+      <link rel="stylesheet" href="pado.css"><link rel="stylesheet" href="release.css?v=30">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -229,13 +229,14 @@
   
   
   
-    <li class="md-nav__item"><a href="index.html#chapter1" class="md-nav__link"><span class="md-ellipsis">시작하기</span></a></li>
-<li class="md-nav__item"><a href="index.html#chapter2" class="md-nav__link"><span class="md-ellipsis">스킨 관리</span></a></li>
-<li class="md-nav__item"><a href="index.html#chapter3" class="md-nav__link"><span class="md-ellipsis">스킨 미리보기</span></a></li>
-<li class="md-nav__item"><a href="index.html#chapter4" class="md-nav__link"><span class="md-ellipsis">세부 설정</span></a></li>
-<li class="md-nav__item"><a href="index.html#chapter5" class="md-nav__link"><span class="md-ellipsis">자동 병합 및 충돌 해결</span></a></li>
-<li class="md-nav__item"><a href="index.html#chapter6" class="md-nav__link"><span class="md-ellipsis">MOD 생성 및 실행</span></a></li>
-<li class="md-nav__item"><a href="index.html#chapter7" class="md-nav__link"><span class="md-ellipsis">백업 및 복원</span></a></li>
+    <li class="md-nav__item"><a href="index.html#chapter1" class="md-nav__link"><span class="md-ellipsis">처음 시작하기</span></a></li>
+<li class="md-nav__item"><a href="index.html#chapter2" class="md-nav__link"><span class="md-ellipsis">목록과 폴더 관리</span></a></li>
+<li class="md-nav__item"><a href="index.html#chapter3" class="md-nav__link"><span class="md-ellipsis">기능별 미리보기</span></a></li>
+<li class="md-nav__item"><a href="index.html#chapter4" class="md-nav__link"><span class="md-ellipsis">세부 설정과 초기화</span></a></li>
+<li class="md-nav__item"><a href="index.html#chapter5" class="md-nav__link"><span class="md-ellipsis">병합과 충돌 해결</span></a></li>
+<li class="md-nav__item"><a href="index.html#chapter6" class="md-nav__link"><span class="md-ellipsis">MOD 생성과 실행</span></a></li>
+<li class="md-nav__item"><a href="index.html#chapter7" class="md-nav__link"><span class="md-ellipsis">게임 MOD 복원</span></a></li>
+<li class="md-nav__item"><a href="index.html#chapter8" class="md-nav__link"><span class="md-ellipsis">스킨 업데이트</span></a></li>
 <li class="md-nav__item"><a href="index.html#faq" class="md-nav__link"><span class="md-ellipsis">자주 묻는 질문</span></a></li>
   
 
@@ -309,6 +310,8 @@
         
       
         <li class="md-nav__item">
+  <a href="#upgrade" class="md-nav__link"><span class="md-ellipsis">0.2.48에서 교체하기</span></a>
+</li><li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -356,6 +359,8 @@
         
       
         <li class="md-nav__item">
+  <a href="#upgrade" class="md-nav__link"><span class="md-ellipsis">0.2.48에서 교체하기</span></a>
+</li><li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -383,9 +388,21 @@
 
 
 
-<h1 id="_1">파도큐브 다운로드</h1>
-<p><a class="gold" href="https://drive.google.com/file/d/1kOQZh4BEKC3KoVqzFdEfCJWEsBCGA4q7/view?usp=drivesdk">Windows용 ZIP 다운로드 ↗</a></p>
-<p>Google Drive에서 다운로드 아이콘을 누르세요. <strong>파도 큐브 v0.2.48.zip</strong>은 약 29.8 MB입니다. 압축을 풀면 실행 파일 하나가 나옵니다.</p>
+<section class="release-cover" aria-labelledby="_1">
+<p>WINDOWS　/　정식 배포</p>
+<h1 id="_1">파도큐브 <span>v0.3.0</span></h1>
+<p>Windows · pado-cube-v0.3.0.zip · 28.3 MB<br>압축을 풀면 파도 큐브.exe 한 개가 나옵니다.</p><a class="gold" href="https://github.com/SGhacker-Dev/sghacker-dev.github.io/releases/download/v0.3.0/pado-cube-v0.3.0.zip" target="_blank" rel="noopener">GitHub Releases에서 ZIP 받기 ↗</a>
+</section>
+<section class="upgrade" id="upgrade" aria-labelledby="upgrade-title">
+<h2 id="upgrade-title">0.2.48을 사용하고 계신가요?</h2>
+<p>0.2.48에는 프로그램 업데이트 알림이 없습니다. 한 번만 직접 교체해 주세요.</p>
+<ol>
+<li><strong>기존 파도큐브를 종료하세요.</strong> 스킨 폴더와 기존 설정은 그대로 두세요.</li>
+<li><strong>배포용 ZIP을 별도 폴더에 풀어 주세요.</strong> GitHub Releases에서 <b>pado-cube-v0.3.0.zip</b>을 고르세요. ‘Source code’는 설치 파일이 아닙니다. 기존 실행 파일을 다른 곳에 보관하고, 새 <b>파도 큐브.exe</b>를 그 자리에 넣으세요.</li>
+<li><strong>같은 Windows 계정으로 실행하세요.</strong> 기존 배포판의 목록과 선택 상태를 확인하세요. 처음 데이터베이스를 만들 때 설정을 백업합니다. 이 백업에는 스킨 파일이 포함되지 않습니다.</li>
+</ol>
+<p>이후에는 새 버전이 등록되면 시작할 때 변경 내용이 나타납니다. <strong>지금 업데이트</strong>를 누르면 GitHub Releases에서 배포 파일을 받아 검증한 뒤 교체하고 다시 실행합니다. 스킨 목록의 <strong>업데이트 확인</strong>으로 프로그램과 등록한 스킨을 함께 확인할 수도 있습니다.</p>
+</section>
 <h2 id="_2">라이선스 및 이용 안내</h2>
 <p>제작자 <strong>별파도(SGhacker)</strong></p>
 <p>배포 파일에는 사용할 스킨이 포함되지 않습니다. 각 스킨의 사용 및 재배포 조건은 해당 제작자의 안내를 확인하세요. 프로그램에서 사용한 오픈소스 라이선스는 <strong>환경 설정 → 프로그램 정보</strong>에서 확인할 수 있습니다.</p>

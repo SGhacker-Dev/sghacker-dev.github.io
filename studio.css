@@ -151,3 +151,19 @@ nav a:hover,a:hover,.product>a,footer a,.row>span,small{color:#f2c27e}
 @media(max-width:359px){
  .pado-notice dl div{grid-template-columns:1fr;gap:2px}
 }
+
+.release-note a{color:#ffda99;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b59462}
+.release-note,.release-heading{word-break:keep-all}
+
+/* 메인 업데이트 내역 */
+#updates details{padding:0 4px}
+#updates summary{padding:15px 0;line-height:1.5}
+#updates summary small{margin-inline-start:8px;letter-spacing:.06em;white-space:nowrap}
+#updates summary:focus-visible{outline:2px solid #e8bd78;outline-offset:2px}
+#updates ul{margin:0 0 18px;padding:0 0 0 18px;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
+#updates li{position:relative;padding-left:15px;color:#d2dcea;font-size:15px;font-weight:400;line-height:1.6;overflow-wrap:anywhere}
+#updates li::before{content:"";position:absolute;left:1px;top:.8em;width:5px;height:5px;transform:translateY(-50%) rotate(45deg);background:#dcb375}
+@media(max-width:865px){
+ #updates ul{grid-template-columns:1fr;padding-left:4px;gap:7px}
+ #updates li{font-size:14px}
+}
