@@ -103,7 +103,11 @@ const root=document.documentElement;
 document.querySelector('.card.pado-cube')?.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||reduce.matches)return;
  e.preventDefault();if(root.classList.contains('leaving'))return;
- const dest=e.currentTarget.href;root.classList.add('leaving');setTimeout(()=>location.assign(dest+'?starlight'),640)
+ const dest=e.currentTarget.href;root.classList.add('leaving');setTimeout(()=>{
+  if(!root.classList.contains('leaving'))return;
+  const arrival=new CustomEvent('star-arrival',{detail:dest,cancelable:true});
+  if(window.dispatchEvent(arrival))location.assign(dest+'?starlight');
+ },640)
 });
 window.addEventListener('pageshow',()=>{root.classList.remove('leaving');sync()});
 setTimeout(()=>root.classList.remove('arrival'),950);
